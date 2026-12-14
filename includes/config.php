@@ -1,33 +1,31 @@
-
 <?php
-
 // Load Composer autoloader
 $autoload = __DIR__ . '/../vendor/autoload.php';
 
 if (file_exists($autoload)) {
     require_once $autoload;
 
-    // Load environment variables
+    // Basahon ang .env file
     if (class_exists(\Dotenv\Dotenv::class)) {
         \Dotenv\Dotenv::createImmutable(__DIR__ . '/..')->safeLoad();
     }
 }
 
 // Database configuration
-define('DB_HOST', $_ENV['DB_HOST'] ?? 'localhost');
-define('DB_USER', $_ENV['DB_USER'] ?? 'root');
+define('DB_HOST', $_ENV['DB_HOST'] ?? '');
+define('DB_USER', $_ENV['DB_USER'] ?? '');
 define('DB_PASS', $_ENV['DB_PASS'] ?? '');
-define('DB_NAME', $_ENV['DB_NAME'] ?? 'cemetery_db');
+define('DB_NAME', $_ENV['DB_NAME'] ?? '');
 
 // Application settings
-define('APP_NAME', 'Cemetery Reservation System');
+define('APP_NAME', 'RestInPlace');
 define('APP_VERSION', '1.0.0');
 define('BASE_URL', 'http://localhost/RestInPlace');
 
-// Session lifetime
+// Session lifetime 
 define('SESSION_LIFETIME', 3600);
 
-// Google OAuth
+// Google OAuth (gikan sa .env file)
 define('GOOGLE_CLIENT_ID', $_ENV['GOOGLE_CLIENT_ID'] ?? '');
 define('GOOGLE_CLIENT_SECRET', $_ENV['GOOGLE_CLIENT_SECRET'] ?? '');
 define(

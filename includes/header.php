@@ -27,7 +27,6 @@ function nav_link(string $href, string $icon, string $label): string {
 <!-- ── Top navbar ── -->
 <header class="topnav">
   <div class="topnav-brand">
-    <span class="topnav-icon">⚰</span>
     <span class="topnav-name"><?= APP_NAME ?></span>
   </div>
 

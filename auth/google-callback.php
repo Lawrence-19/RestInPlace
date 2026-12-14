@@ -34,14 +34,16 @@ try {
     $avatar   = $payload['picture'] ?? null;
 
     // 1) already linked?
-    $user = db_fetch_one('SELECT * FROM users WHERE google_id=? LIMIT 1', [$googleId]);
+     $user = db_fetch_one('SELECT * FROM users WHERE user_google_id=? LIMIT 1', [$googleId]);
 
     // 2) existing local account with the same email -> link it
     if (!$user) {
         $user = db_fetch_one('SELECT * FROM users WHERE email=? LIMIT 1', [$email]);
         if ($user) {
-            db_query('UPDATE users SET google_id=?, auth_provider="google", avatar_url=? WHERE id=?',
-                     [$googleId, $avatar, $user['id']]);
+            db_query(
+                'UPDATE users SET user_google_id=?, user_auth_provider="google", user_avatar_url=? WHERE id=?',
+                [$googleId, $avatar, $user['id']]
+            );
         }
     }
 

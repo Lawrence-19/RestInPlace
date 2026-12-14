@@ -46,6 +46,7 @@ function is_logged_in(): bool {
     session_start_safe();
     if (empty($_SESSION['user_id'])) return false;
     if (time() - ($_SESSION['login_time'] ?? 0) > SESSION_LIFETIME) {
+        
         // Expired — just clear and return false without writing an audit entry
         $_SESSION = [];
         session_destroy();

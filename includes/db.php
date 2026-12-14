@@ -34,7 +34,7 @@ function db_query(string $sql, array $params = []): mysqli_result|mysqli_stmt {
     }
     $stmt->execute();
     $result = $stmt->get_result();
-    // For INSERT/UPDATE/DELETE get_result returns false; return stmt for affected_rows
+    // Kung INSERT/UPDATE/DELETE, false ang get_result, mao nga statement ang ibalik
     return $result !== false ? $result : $stmt;
 }
 

@@ -1,4 +1,4 @@
-/* RestInPlace: Cemetery Reservation System */
+/*  RestInPlace — Global Stylesheet */
 
 :root {
   --brand-dark:   #1a3a2a;
@@ -29,7 +29,7 @@ body {
 a { color: var(--brand-light); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-/* ── Layout ── */
+/* Layout */
 .layout { display: flex; min-height: 100vh; }
 
 /* TOP NAVBAR */
@@ -37,6 +37,7 @@ a:hover { text-decoration: underline; }
   position: sticky;
   top: 0;
   z-index: 100;
+  background: var(--brand-dark);
   display: flex;
   align-items: center;
   gap: 0;
@@ -53,8 +54,6 @@ a:hover { text-decoration: underline; }
   flex-shrink: 0;
   margin-right: 32px;
 }
-
-.topnav-icon { font-size: 20px; line-height: 1; }
 
 .topnav-name {
   font-size: 14px;
@@ -497,7 +496,6 @@ textarea { resize: vertical; min-height: 80px; }
 .nowrap { white-space: nowrap; }
 
 /* ── Responsive ── */
-
 @media (max-width: 768px) {
   .topnav { height: auto; flex-wrap: wrap; padding: 10px 16px; gap: 8px; }
   .topnav-brand { margin-right: 0; }
